@@ -14,7 +14,7 @@
 // "dehydrated certificates", suitable for inclusion in a Namecoin name.
 
 // Last rebased against Go 1.8.3.
-// Future rebases need to rebase both the main flow and the falseHost flow.
+// Future rebases need to rebase all of the main, parent, and falseHost flows.
 
 package main
 
@@ -88,13 +88,13 @@ func doFalseHost(parentTemplate x509.Certificate, parentPriv interface{}) {
 	case "":
 		//priv, err = rsa.GenerateKey(rand.Reader, *rsaBits)
 		log.Fatalf("Missing required --ecdsa-curve parameter")
-	case "P224":
+	case "P224": // nolint: goconst
 		priv, err = ecdsa.GenerateKey(elliptic.P224(), rand.Reader)
-	case "P256":
+	case "P256": // nolint: goconst
 		priv, err = ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	case "P384":
+	case "P384": // nolint: goconst
 		priv, err = ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
-	case "P521":
+	case "P521": // nolint: goconst
 		priv, err = ecdsa.GenerateKey(elliptic.P521(), rand.Reader)
 	default:
 		fmt.Fprintf(os.Stderr, "Unrecognized elliptic curve: %q", *ecdsaCurve)
